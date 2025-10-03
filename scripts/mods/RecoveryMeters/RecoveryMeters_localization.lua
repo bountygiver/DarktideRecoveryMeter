@@ -20,8 +20,8 @@ local loc = {
 	stamina_offset_y = {
 		en = "Y Offset"
 	},
-	stamina_align_left = {
-		en = "Align to Left"
+	stamina_align = {
+		en = "Alignment"
 	},
 	stamina_full_color = {
 		en = "Full Color"
@@ -47,14 +47,29 @@ local loc = {
 	dodge_offset_y = {
 		en = "Y Offset"
 	},
-	dodge_align_left = {
-		en = "Align to Left"
+	dodge_align = {
+		en = "Alignment"
 	},
 	dodge_full_color = {
 		en = "Full Color"
 	},
 	dodge_empty_color = {
 		en = "Empty Color"
+	},
+	dodge_show_cooldown = {
+		en = "Show before internal cooldown starts"
+	},
+	left = {
+		en = "Left"
+	},
+	center = {
+		en = "Center"
+	},
+	right = {
+		en = "Right"
+	},
+	reverse = {
+		en = "Reverse (Empty to Filled)"
 	},
 }
 

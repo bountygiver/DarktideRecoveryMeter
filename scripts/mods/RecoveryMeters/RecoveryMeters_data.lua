@@ -1,6 +1,14 @@
 local mod = get_mod("RecoveryMeters")
 
 local color_option = {}
+local alignments = {}
+
+for i, name in ipairs({"left", "center", "right"}) do
+	alignments[i] = {
+		text = name,
+		value = name,
+	}
+end
 
 local _is_duplicated = function(a)
     local join = function(t)
@@ -62,20 +70,21 @@ return {
 						setting_id = "stamina_offset_x",
 						type = "numeric",
 						default_value = 0,
-						range = { 0, 100 },
+						range = { -100, 100 },
 						decimals_number = 0,
 					},
 					{
 						setting_id = "stamina_offset_y",
 						type = "numeric",
 						default_value = 4,
-						range = { 0, 100 },
+						range = { -100, 100 },
 						decimals_number = 0,
 					},
 					{
-						setting_id = "stamina_align_left",
-						type = "checkbox",
-						default_value = false,
+						setting_id = "stamina_align",
+						type = "dropdown",
+						default_value = "left",
+						options = table.clone(alignments),
 					},
 					{
 						setting_id = "stamina_full_color",
@@ -118,20 +127,21 @@ return {
 						setting_id = "dodge_offset_x",
 						type = "numeric",
 						default_value = 0,
-						range = { 0, 100 },
+						range = { -100, 100 },
 						decimals_number = 0,
 					},
 					{
 						setting_id = "dodge_offset_y",
 						type = "numeric",
 						default_value = 3,
-						range = { 0, 100 },
+						range = { -100, 100 },
 						decimals_number = 0,
 					},
 					{
-						setting_id = "dodge_align_left",
-						type = "checkbox",
-						default_value = false,
+						setting_id = "dodge_align",
+						type = "dropdown",
+						default_value = "left",
+						options = table.clone(alignments),
 					},
 					{
 						setting_id = "dodge_full_color",
@@ -145,7 +155,17 @@ return {
 						default_value = "ui_green_light",
 						options = table.clone(color_option)
 					},
+					{
+						setting_id = "dodge_show_cooldown",
+						type = "checkbox",
+						default_value = true,
+					},
 				},
+			},
+			{
+				setting_id = "reverse",
+				type = "checkbox",
+				default_value = false,
 			},
 		}
 	}
